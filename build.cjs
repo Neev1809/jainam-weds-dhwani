@@ -2,8 +2,8 @@ const fs=require('node:fs')
 const esbuild=require('esbuild')
 const events=require('./events.cjs')
 const read=f=>fs.readFileSync(f,'utf8')
-// Friendly flower names keep the guest links easy to recognise and share.
-const groups={rose:[1,2,3],lavender:[1,3],marigold:[2,3],jasmine:[3]}
+// Fixed animal names keep the guest links easy to recognise and share.
+const groups={panda:[1,2,3],falcon:[1,3],dolphin:[2,3],deer:[3]}
 const paths={}
 const dist='dist'
 fs.mkdirSync(dist+'/invite',{recursive:true})

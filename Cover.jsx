@@ -33,31 +33,31 @@ export default function Cover({ start, opened, single }) {
         <div className="eventWelcome">
             <div className="introMantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
             <Initials />
-            <h1>Dhwani <em>and</em> Jainam</h1>
+            <h1>Jainam <em>and</em> Dhwani</h1>
             <div className="when">2nd February 2027 &middot; Mumbai</div>
             <button onClick={start}>{opened ? 'Explore again' : single ? 'View wedding' : 'Explore events'} &darr;</button>
             <div className="blessingNote">your blessings, our only gift</div>
-            <div className="hostFamily">with love, The Jain Family</div>
+            <div className="hostFamily">with love,<br />The Gala Family</div>
         </div>
     </div>
     return <div className="opening">
-        <div className="signature"><Initials /><h1>Dhwani <em>and</em> Jainam</h1></div>
+        <div className="signature"><Initials /><h1>Jainam <em>and</em> Dhwani</h1></div>
         <div className="blessing" onAnimationEnd={e => {
             if (e.target === e.currentTarget && e.animationName === 'sealExit') setReady(true)
         }}>
             <Ganpati />
             <div className="mantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
 
-            <div className="family brideFamily">
-                <strong>Dhwani</strong>
-                <p>G/D/o. Smt. Leelaben &amp; Shri Hasmukhlal Sabalaji Jain</p>
-                <p>D/o. Smt. Bhavna &amp; Shri Saresh Hasmukhlalji Jain</p>
-            </div>
-            <div className="together">With</div>
             <div className="family groomFamily">
                 <strong>Jainam</strong>
                 <p>G/S/o. Late Smt. Amrutben &amp; Late Shri Popatlal Vishaji Gala</p>
                 <p>S/o. Smt. Arunaben &amp; Shri Navinbhai Popatlalji Gala</p>
+            </div>
+            <div className="together">With</div>
+            <div className="family brideFamily">
+                <strong>Dhwani</strong>
+                <p>G/D/o. Smt. Leelaben &amp; Shri Hasmukhlal Sabalaji Jain</p>
+                <p>D/o. Smt. Bhavna &amp; Shri Saresh Hasmukhlalji Jain</p>
             </div>
         </div>
     </div>

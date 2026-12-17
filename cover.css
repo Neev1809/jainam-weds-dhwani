@@ -31,11 +31,11 @@
 }
 .active .blessing{animation:sealExit .65s 11.2s ease-in-out both}
 .opening .ganpati{height:min(13dvh,26vw)}
-.brideFamily{--delay:4.3s}
+.groomFamily{--delay:4.3s}
 .together{--delay:4.7s;display:flex;align-items:center;gap:14px;margin:1.2dvh 0 .6dvh;font:italic clamp(16px,2.4dvh,24px) Georgia,serif;color:#93531f}
 .together:before,.together:after{content:"";width:clamp(38px,9vw,86px);height:1px;background:linear-gradient(90deg,transparent,#bc8847)}
 .together:after{transform:scaleX(-1)}
-.groomFamily{--delay:5.1s}
+.brideFamily{--delay:5.1s}
 .family strong{display:block;font:italic 500 min(12vw,6.6dvh)/1.1 'Cormorant Garamond',Georgia,serif;color:#782137}
 .family p{margin:.6dvh auto 0;max-width:min(86vw,720px);text-wrap:balance;font:500 clamp(15px,min(4.3vw,2.3dvh),22px)/1.32 Georgia,serif;color:#542b20}
 .opening .eventWelcome .initials{height:min(17dvh,30vw)}
@@ -101,5 +101,5 @@
   font-size:clamp(12px,3.45vw,14px);
   line-height:1.36;
  }
- .groomFamily p+p{margin-top:2px}
+ .family p+p{margin-top:2px}
 }
