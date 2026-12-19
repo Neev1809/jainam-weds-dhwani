@@ -27,11 +27,35 @@ function Ganpati() {
     </svg>
 }
 
+function Prayers({ className }) {
+    const row = React.useRef(null)
+    React.useLayoutEffect(() => {
+        const line = row.current
+        // Reserve equal space on either side so Ganesh stays centered in any device font.
+        function fit() {
+            line.style.fontSize = ''
+            const [left, center, right] = line.children
+            const width = center.offsetWidth + 2 * Math.max(left.offsetWidth, right.offsetWidth)
+            if (width > line.clientWidth) {
+                line.style.fontSize = parseFloat(getComputedStyle(line).fontSize) * (line.clientWidth - 4) / width + 'px'
+            }
+        }
+        fit()
+        window.addEventListener('resize', fit)
+        return () => window.removeEventListener('resize', fit)
+    }, [])
+    return <div ref={row} className={className + ' prayers'} lang="hi">
+        <span>श्री विशाल माताय नमः</span>
+        <span>॥ श्री गणेशाय नमः ॥</span>
+        <span>श्री परमेश्वर दादा नमः</span>
+    </div>
+}
+
 export default function Cover({ start, opened, single }) {
     const [ready, setReady] = React.useState(false)
     if (ready) return <div className="opening">
         <div className="eventWelcome">
-            <div className="introMantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
+            <Prayers className="introMantra" />
             <Initials />
             <h1>Jainam <em>and</em> Dhwani</h1>
             <div className="when">2nd February 2027 &middot; Mumbai</div>
@@ -46,7 +70,7 @@ export default function Cover({ start, opened, single }) {
             if (e.target === e.currentTarget && e.animationName === 'sealExit') setReady(true)
         }}>
             <Ganpati />
-            <div className="mantra" lang="hi">&#2405; &#2358;&#2381;&#2352;&#2368; &#2327;&#2339;&#2375;&#2358;&#2366;&#2351; &#2344;&#2350;&#2307; &#2405;</div>
+            <Prayers className="mantra" />
 
             <div className="family groomFamily">
                 <strong>Jainam</strong>
