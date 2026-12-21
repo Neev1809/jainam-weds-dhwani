@@ -35,8 +35,10 @@ function Prayers({ className }) {
         function fit() {
             line.style.fontSize = ''
             const [left, center, right] = line.children
-            const width = center.offsetWidth + 2 * Math.max(left.offsetWidth, right.offsetWidth)
-            if (width > line.clientWidth) {
+            // Recheck after scaling because phone fonts can round glyph widths.
+            for (let pass = 0; pass < 3; pass++) {
+                const width = center.offsetWidth + 2 * Math.max(left.offsetWidth, right.offsetWidth)
+                if (width <= line.clientWidth) break
                 line.style.fontSize = parseFloat(getComputedStyle(line).fontSize) * (line.clientWidth - 4) / width + 'px'
             }
         }
@@ -45,7 +47,7 @@ function Prayers({ className }) {
         return () => window.removeEventListener('resize', fit)
     }, [])
     return <div ref={row} className={className + ' prayers'} lang="hi">
-        <span>श्री विशाल माताय नमः</span>
+        <span>श्री विशल माताय नमः</span>
         <span>॥ श्री गणेशाय नमः ॥</span>
         <span>श्री परमेश्वर दादा नमः</span>
     </div>
