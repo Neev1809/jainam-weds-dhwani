@@ -18,9 +18,7 @@
 .signature h1{--delay:.72s}
 .ganpati{--delay:3.3s}
 .mantra{--delay:3.8s}
-.prayers{display:grid;grid-template-columns:1fr auto 1fr;justify-items:center;width:79vw;max-width:38em;white-space:nowrap}
-.prayers span{width:max-content}
-.prayers span:nth-child(2){padding-inline:.5em}
+.opening .prayers{display:grid;justify-items:center;white-space:nowrap;font-size:min(4.6vw,2.45dvh,26px);line-height:1.45;margin:.7dvh 0 1.1dvh}
 
 
 
@@ -97,6 +95,14 @@
 }
 
 /* Keep the parent and grandparent details light and comfortably spaced on phones. */
+.opening .ganpati{height:min(9dvh,19vw)}
+.opening .eventWelcome .initials{height:min(13dvh,25vw)}
+@media(max-height:680px){
+ .opening .ganpati{height:7dvh}
+ .opening .eventWelcome .initials{height:10dvh}
+ [data-n="0"] .opening h1{margin-top:1.4dvh}
+ .opening button{margin-top:1.5dvh;padding:9px 16px}
+}
 @media(max-width:760px) and (orientation:portrait){
  .family p{
   max-width:78vw;

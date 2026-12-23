@@ -28,28 +28,9 @@ function Ganpati() {
 }
 
 function Prayers({ className }) {
-    const row = React.useRef(null)
-    React.useLayoutEffect(() => {
-        const line = row.current
-        // Reserve equal space on either side so Ganesh stays centered in any device font.
-        function fit() {
-            line.style.fontSize = ''
-            const [left, center, right] = line.children
-            // Recheck after scaling because phone fonts can round glyph widths.
-            for (let pass = 0; pass < 3; pass++) {
-                const width = center.offsetWidth + 2 * Math.max(left.offsetWidth, right.offsetWidth)
-                if (width <= line.clientWidth) break
-                line.style.fontSize = parseFloat(getComputedStyle(line).fontSize) * (line.clientWidth - 4) / width + 'px'
-            }
-        }
-        fit()
-        window.addEventListener('resize', fit)
-        return () => window.removeEventListener('resize', fit)
-    }, [])
-    return <div ref={row} className={className + ' prayers'} lang="hi">
-        <span>श्री विशल माताय नमः</span>
+    return <div className={className + ' prayers'} lang="hi">
         <span>॥ श्री गणेशाय नमः ॥</span>
-        <span>श्री परमेश्वर दादा नमः</span>
+        <span>॥ श्री विशल माताय नमः ॥</span>
     </div>
 }
 
@@ -57,6 +38,7 @@ export default function Cover({ start, opened, single }) {
     const [ready, setReady] = React.useState(false)
     if (ready) return <div className="opening">
         <div className="eventWelcome">
+            <Ganpati />
             <Prayers className="introMantra" />
             <Initials />
             <h1>Jainam <em>and</em> Dhwani</h1>
